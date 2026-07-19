@@ -26,7 +26,7 @@ Rules for jobRoles:
 - Roles must match the candidate's field and the actual resume evidence, Indian market.`;
 
 export async function analyzeResume(input: ScanInput): Promise<ScanResult> {
-  const content: Anthropic.ContentBlockParam[] = [];
+  const content: any[] = [];
 
   const profile = `CANDIDATE PROFILE:\n- Field: ${input.field}\n- Applying for: ${input.roleType}\n`;
 
@@ -58,9 +58,9 @@ export async function analyzeResume(input: ScanInput): Promise<ScanResult> {
   });
 
   const text = msg.content
-    .filter((b): b is Anthropic.TextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("\n");
+  .filter((b: any) => b.type === "text")
+  .map((b: any) => b.text)
+  .join("\n");
 
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
